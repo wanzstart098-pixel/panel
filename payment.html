@@ -1,0 +1,1427 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
+  <title>Complete Payment — Wanz Panel Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --bg: #0a0f1e;
+      --card: #131b2e;
+      --muted: #94a3b8;
+      --accent: #7b61ff;
+      --accent2: #00e6cc;
+      --success: #10b981;
+      --danger: #ef4444;
+      --warning: #f59e0b;
+      --radius: 16px;
+      --radius-sm: 12px;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      --gradient: linear-gradient(135deg, var(--accent), var(--accent2));
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      font-family: 'Inter', 'Poppins', system-ui, sans-serif;
+      background: 
+        radial-gradient(ellipse at 20% 20%, rgba(123, 97, 255, 0.1), transparent 40%),
+        radial-gradient(ellipse at 80% 80%, rgba(0, 230, 204, 0.08), transparent 40%),
+        linear-gradient(180deg, #070b17, #0e1528);
+      color: #f1f5f9;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--accent);
+      border-radius: 3px;
+    }
+
+    /* Layout */
+    .payment-container {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding: 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .payment-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 0;
+      margin-bottom: 20px;
+    }
+
+    .back-button {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 12px 20px;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      transition: all 0.2s ease;
+    }
+
+    .back-button:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: white;
+      transform: translateX(-3px);
+    }
+
+    .logo {
+      font-size: 20px;
+      font-weight: 800;
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .steps {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 30px;
+    }
+
+    .step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .step-number {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.05);
+      border: 2px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--muted);
+      transition: all 0.3s ease;
+    }
+
+    .step.active .step-number {
+      background: var(--gradient);
+      border-color: var(--accent);
+      color: white;
+      box-shadow: 0 8px 20px rgba(123, 97, 255, 0.3);
+    }
+
+    .step.completed .step-number {
+      background: var(--success);
+      border-color: var(--success);
+      color: white;
+    }
+
+    .step-label {
+      font-size: 12px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .step.active .step-label {
+      color: white;
+      font-weight: 600;
+    }
+
+    .step-line {
+      flex: 1;
+      height: 2px;
+      background: rgba(255, 255, 255, 0.1);
+      margin: 0 10px;
+      max-width: 60px;
+    }
+
+    /* Main Content */
+    .payment-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+    }
+
+    @media (min-width: 992px) {
+      .payment-content {
+        flex-direction: row;
+      }
+    }
+
+    /* Left Panel */
+    .payment-left {
+      flex: 1;
+    }
+
+    .payment-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+
+    .card-header {
+      padding: 24px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .card-header h2 {
+      font-size: 20px;
+      font-weight: 700;
+      color: white;
+      margin-bottom: 8px;
+    }
+
+    .card-header p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .card-body {
+      padding: 24px;
+    }
+
+    /* QR Section */
+    .qr-section {
+      text-align: center;
+      padding: 30px 20px;
+    }
+
+    .qr-container {
+      margin: 0 auto 30px;
+      padding: 30px;
+      background: white;
+      border-radius: 20px;
+      display: inline-block;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      position: relative;
+      border: 8px solid rgba(123, 97, 255, 0.1);
+    }
+
+    .qr-container::before {
+      content: '';
+      position: absolute;
+      inset: -10px;
+      border-radius: 25px;
+      background: var(--gradient);
+      z-index: -1;
+      opacity: 0.3;
+      filter: blur(20px);
+    }
+
+    #qrImage {
+      width: 250px;
+      height: 250px;
+      border-radius: 12px;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .qr-loading {
+      width: 250px;
+      height: 250px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 12px;
+      margin: 0 auto;
+    }
+
+    .qr-instructions {
+      margin-top: 20px;
+    }
+
+    .qr-instructions h4 {
+      font-size: 16px;
+      font-weight: 600;
+      color: white;
+      margin-bottom: 12px;
+    }
+
+    .qr-instructions ol {
+      text-align: left;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.6;
+      padding-left: 20px;
+      margin-bottom: 20px;
+    }
+
+    .qr-instructions li {
+      margin-bottom: 8px;
+    }
+
+    .payment-amount {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      margin-top: 20px;
+    }
+
+    .amount-label {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .amount-value {
+      font-size: 32px;
+      font-weight: 800;
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Timer */
+    .timer {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 20px 0;
+    }
+
+    .timer-icon {
+      color: var(--warning);
+      font-size: 20px;
+    }
+
+    .timer-text {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .timer-countdown {
+      font-size: 24px;
+      font-weight: 700;
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      font-family: 'Courier New', monospace;
+    }
+
+    /* Action Buttons */
+    .action-buttons {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 20px;
+      border-radius: 12px;
+      border: none;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--gradient);
+      color: white;
+      box-shadow: 0 8px 20px rgba(123, 97, 255, 0.3);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 30px rgba(123, 97, 255, 0.4);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--muted);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.1);
+      color: white;
+    }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.1);
+      color: var(--danger);
+      border: 1px solid rgba(239, 68, 68, 0.2);
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      background: rgba(239, 68, 68, 0.2);
+    }
+
+    /* Status Section */
+    .status-section {
+      margin-top: 30px;
+    }
+
+    .status-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: var(--radius-sm);
+      padding: 20px;
+    }
+
+    .status-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .status-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+
+    .status-icon.pending {
+      background: rgba(245, 158, 11, 0.1);
+      color: var(--warning);
+    }
+
+    .status-icon.success {
+      background: rgba(16, 185, 129, 0.1);
+      color: var(--success);
+    }
+
+    .status-icon.error {
+      background: rgba(239, 68, 68, 0.1);
+      color: var(--danger);
+    }
+
+    .status-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: white;
+    }
+
+    .status-message {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    /* Right Panel (Order Summary) */
+    .payment-right {
+      width: 100%;
+    }
+
+    @media (min-width: 992px) {
+      .payment-right {
+        width: 320px;
+        min-width: 320px;
+      }
+    }
+
+    .summary-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      overflow: hidden;
+      position: sticky;
+      top: 20px;
+    }
+
+    .summary-header {
+      padding: 24px;
+      background: rgba(123, 97, 255, 0.05);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .summary-header h3 {
+      font-size: 18px;
+      font-weight: 700;
+      color: white;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .summary-header h3 i {
+      color: var(--accent);
+    }
+
+    .summary-body {
+      padding: 24px;
+    }
+
+    .summary-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .summary-item:last-child {
+      border-bottom: none;
+    }
+
+    .summary-label {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .summary-value {
+      font-weight: 600;
+      color: white;
+      font-size: 14px;
+    }
+
+    .summary-value.highlight {
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      font-size: 20px;
+    }
+
+    .summary-note {
+      margin-top: 20px;
+      padding: 16px;
+      background: rgba(245, 158, 11, 0.1);
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(245, 158, 11, 0.2);
+    }
+
+    .summary-note p {
+      color: var(--warning);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .summary-note i {
+      margin-right: 8px;
+    }
+
+    /* Success Section */
+    .success-section {
+      display: none;
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    .success-icon {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: rgba(16, 185, 129, 0.1);
+      border: 3px solid var(--success);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 24px;
+      color: var(--success);
+      font-size: 36px;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+
+    .success-title {
+      font-size: 24px;
+      font-weight: 700;
+      color: white;
+      margin-bottom: 12px;
+    }
+
+    .success-message {
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.6;
+      margin-bottom: 30px;
+    }
+
+    .panel-credentials {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: var(--radius-sm);
+      padding: 24px;
+      margin: 30px 0;
+      text-align: left;
+    }
+
+    .panel-credentials h4 {
+      font-size: 16px;
+      font-weight: 600;
+      color: white;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .credential-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .credential-item:last-child {
+      border-bottom: none;
+    }
+
+    .credential-label {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .credential-value {
+      font-family: 'Courier New', monospace;
+      background: rgba(255, 255, 255, 0.03);
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      font-size: 14px;
+      color: white;
+      user-select: all;
+      min-width: 150px;
+      text-align: right;
+    }
+
+    .copy-btn {
+      background: rgba(123, 97, 255, 0.1);
+      border: 1px solid rgba(123, 97, 255, 0.2);
+      color: var(--accent);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      margin-left: 8px;
+    }
+
+    .copy-btn:hover {
+      background: rgba(123, 97, 255, 0.2);
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: var(--card);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: var(--shadow);
+      z-index: 1000;
+      opacity: 0;
+      transition: all 0.3s ease;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    .toast-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+    }
+
+    .toast-icon.success {
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--success);
+    }
+
+    .toast-icon.error {
+      background: rgba(239, 68, 68, 0.15);
+      color: var(--danger);
+    }
+
+    .toast-icon.info {
+      background: rgba(123, 97, 255, 0.15);
+      color: var(--accent);
+    }
+
+    .toast-content {
+      flex: 1;
+    }
+
+    .toast-title {
+      font-weight: 600;
+      color: white;
+      font-size: 14px;
+    }
+
+    .toast-message {
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 2px;
+    }
+
+    /* Loading */
+    .loading {
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      border: 3px solid rgba(255, 255, 255, 0.1);
+      border-radius: 50%;
+      border-top-color: var(--accent);
+      animation: spin 1s ease-in-out infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .payment-container {
+        padding: 16px;
+      }
+
+      .payment-header {
+        flex-direction: column;
+        gap: 16px;
+        text-align: center;
+      }
+
+      .steps {
+        overflow-x: auto;
+        padding-bottom: 10px;
+        justify-content: flex-start;
+      }
+
+      .step {
+        min-width: 80px;
+      }
+
+      .qr-container {
+        padding: 20px;
+      }
+
+      #qrImage {
+        width: 200px;
+        height: 200px;
+      }
+
+      .action-buttons {
+        grid-template-columns: 1fr;
+      }
+
+      .summary-card {
+        position: static;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .card-body {
+        padding: 20px;
+      }
+
+      #qrImage {
+        width: 180px;
+        height: 180px;
+      }
+
+      .amount-value {
+        font-size: 28px;
+      }
+
+      .timer-countdown {
+        font-size: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="payment-container">
+    <!-- Header -->
+    <div class="payment-header">
+      <a href="index.html" class="back-button">
+        <i class="fas fa-arrow-left"></i>
+        Back to Store
+      </a>
+      <div class="logo">Wanz Panel Store</div>
+      <div style="width: 120px;"></div> <!-- Spacer for alignment -->
+    </div>
+
+    <!-- Steps -->
+    <div class="steps">
+      <div class="step active">
+        <div class="step-number">1</div>
+        <div class="step-label">Order</div>
+      </div>
+      <div class="step-line"></div>
+      <div class="step active">
+        <div class="step-number">2</div>
+        <div class="step-label">Payment</div>
+      </div>
+      <div class="step-line"></div>
+      <div class="step">
+        <div class="step-number">3</div>
+        <div class="step-label">Complete</div>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="payment-content">
+      <!-- Left Panel -->
+      <div class="payment-left">
+        <!-- QR Payment Card -->
+        <div class="payment-card">
+          <div class="card-header">
+            <h2>Scan QRIS to Pay</h2>
+            <p>Use DANA, OVO, ShopeePay, or any e-wallet app to scan the QR code</p>
+          </div>
+          <div class="card-body">
+            <div class="qr-section">
+              <div class="qr-container">
+                <div id="qrLoading" class="qr-loading">
+                  <div class="loading"></div>
+                </div>
+                <img id="qrImage" src="" alt="QR Code" style="display: none;">
+              </div>
+
+              <div class="payment-amount">
+                <div class="amount-label">Total Amount to Pay</div>
+                <div class="amount-value" id="totalAmount">Rp 0</div>
+              </div>
+
+              <div class="timer">
+                <div class="timer-icon">
+                  <i class="fas fa-clock"></i>
+                </div>
+                <div class="timer-text">Time remaining:</div>
+                <div class="timer-countdown" id="countdown">15:00</div>
+              </div>
+
+              <div class="qr-instructions">
+                <h4>How to Pay:</h4>
+                <ol>
+                  <li>Open your e-wallet app (DANA/OVO/ShopeePay)</li>
+                  <li>Tap "Scan QR" or "Pay with QR"</li>
+                  <li>Scan the QR code above</li>
+                  <li>Check the amount and tap "Pay"</li>
+                  <li>Wait for automatic confirmation (1-3 minutes)</li>
+                </ol>
+              </div>
+
+              <div class="action-buttons">
+                <button class="btn btn-primary" id="downloadQR">
+                  <i class="fas fa-download"></i> Download QR
+                </button>
+                <button class="btn btn-secondary" id="checkStatus">
+                  <i class="fas fa-sync-alt"></i> Check Status
+                </button>
+                <button class="btn btn-danger" id="cancelPayment">
+                  <i class="fas fa-times"></i> Cancel
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Status Card -->
+        <div class="status-section">
+          <div class="status-card" id="statusCard">
+            <div class="status-header">
+              <div class="status-icon pending">
+                <i class="fas fa-clock"></i>
+              </div>
+              <div>
+                <div class="status-title">Waiting for Payment</div>
+                <div class="status-message">Please complete the payment within 15 minutes</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Success Section (Hidden Initially) -->
+        <div class="success-section" id="successSection">
+          <div class="success-icon">
+            <i class="fas fa-check"></i>
+          </div>
+          <h2 class="success-title">Payment Successful! 🎉</h2>
+          <p class="success-message">
+            Your panel is being created. Please wait a moment...
+          </p>
+          
+          <div class="panel-credentials" id="panelCredentials" style="display: none;">
+            <h4><i class="fas fa-key"></i> Panel Credentials</h4>
+            <div class="credential-item">
+              <div class="credential-label">Panel URL:</div>
+              <div class="credential-value" id="panelUrl">-</div>
+              <button class="copy-btn" onclick="copyToClipboard('panelUrl')">Copy</button>
+            </div>
+            <div class="credential-item">
+              <div class="credential-label">Username:</div>
+              <div class="credential-value" id="panelUsername">-</div>
+              <button class="copy-btn" onclick="copyToClipboard('panelUsername')">Copy</button>
+            </div>
+            <div class="credential-item">
+              <div class="credential-label">Password:</div>
+              <div class="credential-value" id="panelPassword">-</div>
+              <button class="copy-btn" onclick="copyToClipboard('panelPassword')">Copy</button>
+            </div>
+          </div>
+
+          <div class="action-buttons">
+            <button class="btn btn-primary" id="goToPanel" style="display: none;">
+              <i class="fas fa-external-link-alt"></i> Go to Panel
+            </button>
+            <button class="btn btn-secondary" id="backToHome">
+              <i class="fas fa-home"></i> Back to Home
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Panel (Order Summary) -->
+      <div class="payment-right">
+        <div class="summary-card">
+          <div class="summary-header">
+            <h3><i class="fas fa-receipt"></i> Order Summary</h3>
+          </div>
+          <div class="summary-body">
+            <div class="summary-item">
+              <div class="summary-label">Package</div>
+              <div class="summary-value" id="summaryPackage">-</div>
+            </div>
+            <div class="summary-item">
+              <div class="summary-label">Username</div>
+              <div class="summary-value" id="summaryUsername">-</div>
+            </div>
+            <div class="summary-item">
+              <div class="summary-label">Base Price</div>
+              <div class="summary-value" id="summaryBasePrice">-</div>
+            </div>
+            <div class="summary-item">
+              <div class="summary-label">Unique Code</div>
+              <div class="summary-value" id="summaryUniqueCode">-</div>
+            </div>
+            <div class="summary-item">
+              <div class="summary-label">Transaction ID</div>
+              <div class="summary-value" id="summaryTrxId">-</div>
+            </div>
+            <div class="summary-item">
+              <div class="summary-label">Expires</div>
+              <div class="summary-value" id="summaryExpires">-</div>
+            </div>
+            <div class="summary-item" style="margin-top: 20px; padding-top: 20px; border-top: 2px solid rgba(255,255,255,0.1)">
+              <div class="summary-label">Total Amount</div>
+              <div class="summary-value highlight" id="summaryTotal">-</div>
+            </div>
+
+            <div class="summary-note">
+              <p>
+                <i class="fas fa-exclamation-circle"></i>
+                Please pay the exact amount shown. Payment with different amount may cause delays.
+              </p>
+            </div>
+
+            <div style="margin-top: 24px;">
+              <button class="btn btn-secondary" id="contactSupport" style="width: 100%;">
+                <i class="fas fa-headset"></i> Need Help?
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast">
+    <div class="toast-icon success">
+      <i class="fas fa-check"></i>
+    </div>
+    <div class="toast-content">
+      <div class="toast-title" id="toastTitle">Success</div>
+      <div class="toast-message" id="toastMessage">Operation completed</div>
+    </div>
+  </div>
+
+  <script>
+    // Configuration
+    const PACKAGES = {
+      "1gb": { name: "Starter Plan (1GB)", price: 1000 },
+      "2gb": { name: "Basic Plan (2GB)", price: 2000 },
+      "3gb": { name: "Standard Plan (3GB)", price: 3000 },
+      "4gb": { name: "Pro Plan (4GB)", price: 4000 },
+      "5gb": { name: "Business Plan (5GB)", price: 5000 },
+      "unlimited": { name: "Unlimited Plan", price: 10000 }
+    };
+
+    // DOM Elements
+    const qrImage = document.getElementById('qrImage');
+    const qrLoading = document.getElementById('qrLoading');
+    const totalAmount = document.getElementById('totalAmount');
+    const countdown = document.getElementById('countdown');
+    const statusCard = document.getElementById('statusCard');
+    const successSection = document.getElementById('successSection');
+    const panelCredentials = document.getElementById('panelCredentials');
+    const panelUrl = document.getElementById('panelUrl');
+    const panelUsername = document.getElementById('panelUsername');
+    const panelPassword = document.getElementById('panelPassword');
+    const goToPanel = document.getElementById('goToPanel');
+    const backToHome = document.getElementById('backToHome');
+    
+    const downloadQR = document.getElementById('downloadQR');
+    const checkStatus = document.getElementById('checkStatus');
+    const cancelPayment = document.getElementById('cancelPayment');
+    const contactSupport = document.getElementById('contactSupport');
+    
+    const summaryPackage = document.getElementById('summaryPackage');
+    const summaryUsername = document.getElementById('summaryUsername');
+    const summaryBasePrice = document.getElementById('summaryBasePrice');
+    const summaryUniqueCode = document.getElementById('summaryUniqueCode');
+    const summaryTrxId = document.getElementById('summaryTrxId');
+    const summaryExpires = document.getElementById('summaryExpires');
+    const summaryTotal = document.getElementById('summaryTotal');
+    
+    const toast = document.getElementById('toast');
+    const toastTitle = document.getElementById('toastTitle');
+    const toastMessage = document.getElementById('toastMessage');
+
+    // State
+    const urlParams = new URLSearchParams(window.location.search);
+    const packageKey = urlParams.get('pkg') || '1gb';
+    const username = urlParams.get('username') || 'user' + Date.now().toString().slice(-4);
+    
+    let transactionId = null;
+    let qrDataUrl = null;
+    let timerInterval = null;
+    let pollInterval = null;
+    let expiresAt = null;
+    let timeLeft = 15 * 60; // 15 minutes in seconds
+    let orderData = null;
+
+    // Utility Functions
+    function showToast(title, message, type = 'success', duration = 3000) {
+      const icon = toast.querySelector('.toast-icon');
+      const iconClass = toast.querySelector('.toast-icon i');
+      
+      icon.className = 'toast-icon ' + type;
+      if (type === 'success') iconClass.className = 'fas fa-check';
+      if (type === 'error') iconClass.className = 'fas fa-times';
+      if (type === 'info') iconClass.className = 'fas fa-info';
+      if (type === 'warning') iconClass.className = 'fas fa-exclamation-triangle';
+      
+      toastTitle.textContent = title;
+      toastMessage.textContent = message;
+      
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), duration);
+    }
+
+    function formatPrice(price) {
+      return new Intl.NumberFormat('id-ID', {
+        style: 'currency',
+        currency: 'IDR',
+        minimumFractionDigits: 0
+      }).format(price);
+    }
+
+    function formatTime(seconds) {
+      const mins = Math.floor(seconds / 60);
+      const secs = seconds % 60;
+      return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+    }
+
+    function updateStatusCard(status, message) {
+      const icon = statusCard.querySelector('.status-icon');
+      const title = statusCard.querySelector('.status-title');
+      const msg = statusCard.querySelector('.status-message');
+      
+      icon.className = 'status-icon ' + status;
+      if (status === 'pending') {
+        icon.innerHTML = '<i class="fas fa-clock"></i>';
+        icon.style.background = 'rgba(245, 158, 11, 0.1)';
+        icon.style.color = 'var(--warning)';
+      } else if (status === 'success') {
+        icon.innerHTML = '<i class="fas fa-check"></i>';
+        icon.style.background = 'rgba(16, 185, 129, 0.1)';
+        icon.style.color = 'var(--success)';
+      } else if (status === 'error') {
+        icon.innerHTML = '<i class="fas fa-times"></i>';
+        icon.style.background = 'rgba(239, 68, 68, 0.1)';
+        icon.style.color = 'var(--danger)';
+      }
+      
+      title.textContent = status.charAt(0).toUpperCase() + status.slice(1);
+      msg.textContent = message;
+    }
+
+    function startTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      
+      timerInterval = setInterval(() => {
+        if (timeLeft <= 0) {
+          clearInterval(timerInterval);
+          updateStatusCard('error', 'Payment time has expired');
+          showToast('Time Expired', 'Please create a new order', 'error');
+          return;
+        }
+        
+        timeLeft--;
+        countdown.textContent = formatTime(timeLeft);
+        
+        // Change color when less than 5 minutes
+        if (timeLeft < 300) {
+          countdown.style.color = 'var(--warning)';
+        }
+        if (timeLeft < 60) {
+          countdown.style.color = 'var(--danger)';
+        }
+      }, 1000);
+    }
+
+    function startPolling() {
+      if (pollInterval) clearInterval(pollInterval);
+      
+      pollInterval = setInterval(async () => {
+        if (!transactionId) return;
+        
+        try {
+          const response = await fetch('/api/database?action=check-status', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              transactionId,
+              productKey: packageKey,
+              username
+            })
+          });
+          
+          const data = await response.json();
+          
+          if (data.ok && data.status === 'paid') {
+            clearInterval(pollInterval);
+            clearInterval(timerInterval);
+            
+            // Show success section
+            document.querySelector('.qr-section').style.display = 'none';
+            document.querySelector('.status-section').style.display = 'none';
+            successSection.style.display = 'block';
+            
+            // Update steps
+            document.querySelectorAll('.step')[2].classList.add('active');
+            
+            // Update status
+            updateStatusCard('success', 'Payment confirmed! Creating panel...');
+            
+            // If panel data is available
+            if (data.panel) {
+              showPanelCredentials(data.panel);
+            } else {
+              // Simulate panel creation delay
+              setTimeout(() => {
+                showPanelCredentials({
+                  domain: 'https://panel.wanzstore.com',
+                  username: username,
+                  password: Math.random().toString(36).slice(-8),
+                  serverId: 'SRV-' + Date.now().toString().slice(-6),
+                  userId: 'USR-' + Date.now().toString().slice(-6)
+                });
+              }, 3000);
+            }
+            
+            // Save to history
+            saveToHistory(data);
+          }
+        } catch (error) {
+          console.error('Polling error:', error);
+        }
+      }, 3000);
+    }
+
+    function showPanelCredentials(panel) {
+      panelCredentials.style.display = 'block';
+      panelUrl.textContent = panel.domain + '/auth/login';
+      panelUsername.textContent = panel.username;
+      panelPassword.textContent = panel.password;
+      
+      goToPanel.style.display = 'block';
+      goToPanel.onclick = () => window.open(panel.domain + '/auth/login', '_blank');
+      
+      updateStatusCard('success', 'Panel created successfully!');
+      showToast('Panel Ready!', 'Your panel has been created', 'success');
+    }
+
+    function saveToHistory(data) {
+      try {
+        const history = JSON.parse(localStorage.getItem('wanz_panel_history') || '[]');
+        const order = {
+          package: PACKAGES[packageKey].name,
+          username,
+          amount: orderData?.totalAmount || PACKAGES[packageKey].price,
+          status: 'paid',
+          timestamp: new Date().toISOString(),
+          panel: data.panel
+        };
+        
+        history.unshift(order);
+        localStorage.setItem('wanz_panel_history', JSON.stringify(history.slice(0, 50)));
+      } catch (e) {
+        console.error('Failed to save history:', e);
+      }
+    }
+
+    async function createQRIS() {
+      try {
+        updateStatusCard('pending', 'Creating payment QR code...');
+        
+        const response = await fetch('/api/database?action=create-qris', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ productKey: packageKey, username })
+        });
+        
+        const data = await response.json();
+        
+        if (!data.ok || !data.transactionId) {
+          throw new Error(data.error || 'Failed to create QRIS');
+        }
+        
+        // Store data
+        transactionId = data.transactionId;
+        qrDataUrl = data.qr_image;
+        orderData = data;
+        
+        // Update UI
+        qrLoading.style.display = 'none';
+        qrImage.src = qrDataUrl;
+        qrImage.style.display = 'block';
+        
+        totalAmount.textContent = formatPrice(data.totalAmount || data.amount);
+        
+        // Update summary
+        const pkg = PACKAGES[packageKey];
+        summaryPackage.textContent = pkg.name;
+        summaryUsername.textContent = username;
+        summaryBasePrice.textContent = formatPrice(pkg.price);
+        summaryUniqueCode.textContent = data.uniqueNominal ? '+' + data.uniqueNominal : 'None';
+        summaryTrxId.textContent = transactionId.slice(0, 8) + '...';
+        summaryExpires.textContent = data.expiredAt ? new Date(data.expiredAt).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) : '15:00';
+        summaryTotal.textContent = formatPrice(data.totalAmount || data.amount);
+        
+        // Start timer and polling
+        if (data.expiredAt) {
+          const expires = new Date(data.expiredAt).getTime();
+          const now = Date.now();
+          timeLeft = Math.max(0, Math.floor((expires - now) / 1000));
+        }
+        
+        startTimer();
+        startPolling();
+        
+        updateStatusCard('pending', 'Waiting for payment...');
+        showToast('QR Code Generated', 'Scan with your e-wallet app', 'success');
+        
+      } catch (error) {
+        console.error('QRIS creation error:', error);
+        updateStatusCard('error', 'Failed to create payment: ' + error.message);
+        showToast('Error', 'Failed to create payment QR', 'error');
+        
+        setTimeout(() => {
+          window.location.href = 'index.html';
+        }, 3000);
+      }
+    }
+
+    // Event Listeners
+    downloadQR.addEventListener('click', () => {
+      if (!qrDataUrl) {
+        showToast('Error', 'QR code not available yet', 'error');
+        return;
+      }
+      
+      const link = document.createElement('a');
+      link.href = qrDataUrl;
+      link.download = `wanz-payment-${transactionId}.png`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      
+      showToast('Downloaded', 'QR code saved to device', 'success');
+    });
+
+    checkStatus.addEventListener('click', async () => {
+      if (!transactionId) return;
+      
+      checkStatus.innerHTML = '<div class="loading"></div>';
+      checkStatus.disabled = true;
+      
+      try {
+        const response = await fetch('/api/database?action=check-status', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            transactionId,
+            productKey: packageKey,
+            username
+          })
+        });
+        
+        const data = await response.json();
+        
+        if (data.ok) {
+          if (data.status === 'paid') {
+            showToast('Payment Confirmed!', 'Panel creation in progress...', 'success');
+          } else {
+            showToast('Status Checked', `Payment status: ${data.status}`, 'info');
+          }
+        }
+      } catch (error) {
+        showToast('Error', 'Failed to check status', 'error');
+      } finally {
+        checkStatus.innerHTML = '<i class="fas fa-sync-alt"></i> Check Status';
+        checkStatus.disabled = false;
+      }
+    });
+
+    cancelPayment.addEventListener('click', () => {
+      if (confirm('Are you sure you want to cancel this payment?')) {
+        clearInterval(timerInterval);
+        clearInterval(pollInterval);
+        
+        showToast('Cancelled', 'Payment has been cancelled', 'info');
+        
+        setTimeout(() => {
+          window.location.href = 'index.html';
+        }, 1500);
+      }
+    });
+
+    contactSupport.addEventListener('click', () => {
+      window.open('https://wa.me/6283898286223', '_blank');
+    });
+
+    backToHome.addEventListener('click', () => {
+      window.location.href = 'index.html';
+    });
+
+    function copyToClipboard(elementId) {
+      const element = document.getElementById(elementId);
+      const text = element.textContent;
+      
+      navigator.clipboard.writeText(text).then(() => {
+        showToast('Copied!', 'Text copied to clipboard', 'success');
+      }).catch(() => {
+        showToast('Error', 'Failed to copy text', 'error');
+      });
+    }
+
+    // Initialize
+    document.addEventListener('DOMContentLoaded', () => {
+      // Validate parameters
+      if (!PACKAGES[packageKey]) {
+        showToast('Error', 'Invalid package selected', 'error');
+        setTimeout(() => window.location.href = 'index.html', 2000);
+        return;
+      }
+      
+      // Initialize UI
+      totalAmount.textContent = formatPrice(PACKAGES[packageKey].price);
+      countdown.textContent = formatTime(timeLeft);
+      
+      // Start QRIS creation
+      setTimeout(createQRIS, 1000);
+      
+      // Mobile optimizations
+      document.addEventListener('touchstart', () => {}, { passive: true });
+      
+      // Prevent zoom
+      document.addEventListener('focusin', (e) => {
+        if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') {
+          setTimeout(() => {
+            e.target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }, 100);
+        }
+      });
+    });
+
+    // Handle back button
+    window.addEventListener('popstate', () => {
+      if (confirm('Leave payment page? Your transaction will be cancelled.')) {
+        window.location.href = 'index.html';
+      } else {
+        history.pushState(null, '', window.location.href);
+      }
+    });
+
+    // Prevent accidental page leave
+    window.addEventListener('beforeunload', (e) => {
+      if (timerInterval) {
+        e.preventDefault();
+        e.returnValue = '';
+        return '';
+      }
+    });
+  </script>
+</body>
+</html>

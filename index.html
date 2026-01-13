@@ -1,0 +1,1491 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1" />
+  <title>Wanz Panel Store — Panel Pterodactyl Premium</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --bg: #0a0f1e;
+      --card: #131b2e;
+      --muted: #94a3b8;
+      --accent: #7b61ff;
+      --accent2: #00e6cc;
+      --success: #10b981;
+      --danger: #ef4444;
+      --warning: #f59e0b;
+      --glass: rgba(255, 255, 255, 0.05);
+      --soft: #1e293b;
+      --radius: 16px;
+      --radius-sm: 12px;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.4);
+      --gradient: linear-gradient(135deg, var(--accent), var(--accent2));
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      margin: 0;
+      font-family: 'Inter', 'Poppins', system-ui, -apple-system, sans-serif;
+      background: 
+        radial-gradient(ellipse at 20% 20%, rgba(123, 97, 255, 0.1), transparent 40%),
+        radial-gradient(ellipse at 80% 80%, rgba(0, 230, 204, 0.08), transparent 40%),
+        linear-gradient(180deg, #070b17, #0e1528);
+      color: #f1f5f9;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--accent);
+      border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--accent2);
+    }
+
+    /* Layout */
+    .app {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    .header {
+      background: rgba(19, 27, 46, 0.8);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 16px 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--gradient);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 800;
+      font-size: 20px;
+      box-shadow: 0 8px 20px rgba(123, 97, 255, 0.3);
+      transition: transform 0.3s ease;
+    }
+
+    .logo:hover {
+      transform: rotate(15deg) scale(1.05);
+    }
+
+    .brand-text h1 {
+      font-size: 20px;
+      font-weight: 800;
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1.2;
+    }
+
+    .brand-text p {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-menu {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-menu:hover {
+      background: var(--accent);
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    .user-badge {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      font-size: 14px;
+    }
+
+    .user-badge i {
+      color: var(--accent);
+    }
+
+    /* Stats Cards */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin: 24px 0 32px;
+    }
+
+    .stat-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stat-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 4px;
+      height: 100%;
+      background: var(--gradient);
+    }
+
+    .stat-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-lg);
+      border-color: rgba(123, 97, 255, 0.2);
+    }
+
+    .stat-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: rgba(123, 97, 255, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+      color: var(--accent);
+      font-size: 20px;
+    }
+
+    .stat-label {
+      font-size: 13px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+    }
+
+    .stat-value {
+      font-size: 28px;
+      font-weight: 800;
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1.2;
+    }
+
+    .stat-change {
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 8px;
+    }
+
+    .stat-change.positive {
+      color: var(--success);
+    }
+
+    .stat-change.negative {
+      color: var(--danger);
+    }
+
+    /* Products Section */
+    .section {
+      margin-bottom: 40px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+
+    .section-title {
+      font-size: 24px;
+      font-weight: 800;
+      color: white;
+    }
+
+    .section-subtitle {
+      color: var(--muted);
+      font-size: 14px;
+      margin-top: 4px;
+    }
+
+    .section-actions {
+      display: flex;
+      gap: 12px;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .product-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .product-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-lg);
+      border-color: rgba(123, 97, 255, 0.3);
+    }
+
+    .product-badge {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      z-index: 2;
+    }
+
+    .product-badge.popular {
+      background: var(--gradient);
+      color: white;
+    }
+
+    .product-badge.new {
+      background: var(--success);
+      color: white;
+    }
+
+    .product-header {
+      padding: 24px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      position: relative;
+    }
+
+    .product-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      background: var(--gradient);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+      color: white;
+      font-size: 24px;
+    }
+
+    .product-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: white;
+      margin-bottom: 8px;
+    }
+
+    .product-description {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .product-body {
+      padding: 24px;
+    }
+
+    .product-features {
+      list-style: none;
+      margin-bottom: 20px;
+    }
+
+    .product-features li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .product-features li i {
+      color: var(--success);
+      width: 16px;
+    }
+
+    .product-price {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .price-amount {
+      font-size: 32px;
+      font-weight: 800;
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .price-period {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 24px;
+      border-radius: 12px;
+      border: none;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-decoration: none;
+      width: 100%;
+    }
+
+    .btn-primary {
+      background: var(--gradient);
+      color: white;
+      box-shadow: 0 8px 20px rgba(123, 97, 255, 0.3);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 30px rgba(123, 97, 255, 0.4);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--muted);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: white;
+    }
+
+    .btn-sm {
+      padding: 10px 16px;
+      font-size: 13px;
+    }
+
+    /* Footer */
+    .footer {
+      margin-top: auto;
+      background: rgba(19, 27, 46, 0.8);
+      backdrop-filter: blur(20px);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 40px 0 24px;
+    }
+
+    .footer-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 24px;
+    }
+
+    .footer-logo {
+      font-size: 24px;
+      font-weight: 800;
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .footer-link {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 14px;
+      transition: color 0.2s ease;
+    }
+
+    .footer-link:hover {
+      color: var(--accent);
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 16px;
+    }
+
+    .social-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.05);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .social-icon:hover {
+      background: var(--accent);
+      color: white;
+      transform: translateY(-3px);
+    }
+
+    .footer-copyright {
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 16px;
+    }
+
+    /* Sidebar */
+    .sidebar-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(4px);
+      z-index: 1000;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+    }
+
+    .sidebar-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .sidebar {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 380px;
+      max-width: 90vw;
+      height: 100vh;
+      background: var(--card);
+      border-left: 1px solid rgba(255, 255, 255, 0.08);
+      z-index: 1001;
+      transform: translateX(100%);
+      transition: transform 0.3s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .sidebar.active {
+      transform: translateX(0);
+    }
+
+    .sidebar-header {
+      padding: 24px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .sidebar-header h3 {
+      font-size: 18px;
+      font-weight: 700;
+      color: white;
+    }
+
+    .sidebar-close {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.05);
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+    }
+
+    .sidebar-close:hover {
+      background: var(--danger);
+      color: white;
+    }
+
+    .sidebar-content {
+      flex: 1;
+      overflow-y: auto;
+      padding: 24px;
+    }
+
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .history-item {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 12px;
+      padding: 16px;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+
+    .history-item:hover {
+      background: rgba(255, 255, 255, 0.05);
+      transform: translateX(5px);
+    }
+
+    .history-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .history-title {
+      font-weight: 600;
+      color: white;
+      font-size: 14px;
+    }
+
+    .history-status {
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .history-status.paid {
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--success);
+    }
+
+    .history-status.pending {
+      background: rgba(245, 158, 11, 0.15);
+      color: var(--warning);
+    }
+
+    .history-status.expired {
+      background: rgba(239, 68, 68, 0.15);
+      color: var(--danger);
+    }
+
+    .history-details {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .empty-history {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--muted);
+    }
+
+    .empty-history i {
+      font-size: 48px;
+      margin-bottom: 16px;
+      opacity: 0.5;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: var(--card);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: var(--shadow-lg);
+      z-index: 2000;
+      opacity: 0;
+      transition: all 0.3s ease;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    .toast-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+    }
+
+    .toast-icon.success {
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--success);
+    }
+
+    .toast-icon.error {
+      background: rgba(239, 68, 68, 0.15);
+      color: var(--danger);
+    }
+
+    .toast-icon.info {
+      background: rgba(123, 97, 255, 0.15);
+      color: var(--accent);
+    }
+
+    .toast-content {
+      flex: 1;
+    }
+
+    .toast-title {
+      font-weight: 600;
+      color: white;
+      font-size: 14px;
+    }
+
+    .toast-message {
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 2px;
+    }
+
+    /* Loading Animation */
+    .loading {
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      border: 3px solid rgba(255, 255, 255, 0.1);
+      border-radius: 50%;
+      border-top-color: var(--accent);
+      animation: spin 1s ease-in-out infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .container {
+        padding: 0 16px;
+      }
+
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .products-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .section-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+      }
+
+      .section-actions {
+        width: 100%;
+      }
+
+      .btn {
+        width: 100%;
+      }
+
+      .header-content {
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .brand-text h1 {
+        font-size: 18px;
+      }
+
+      .user-badge span {
+        display: none;
+      }
+
+      .footer-links {
+        flex-direction: column;
+        gap: 12px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .stat-value {
+        font-size: 24px;
+      }
+
+      .product-card {
+        margin-bottom: 0;
+      }
+
+      .sidebar {
+        width: 100vw;
+      }
+    }
+
+    /* Animation Classes */
+    .fade-in {
+      animation: fadeIn 0.5s ease forwards;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Pulsing Animation for Online Status */
+    .pulse {
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% {
+        box-shadow: 0 0 0 0 rgba(123, 97, 255, 0.4);
+      }
+      70% {
+        box-shadow: 0 0 0 10px rgba(123, 97, 255, 0);
+      }
+      100% {
+        box-shadow: 0 0 0 0 rgba(123, 97, 255, 0);
+      }
+    }
+  </style>
+</head>
+<body class="app">
+  <!-- Header -->
+  <header class="header">
+    <div class="container">
+      <div class="header-content">
+        <a href="#" class="brand">
+          <div class="logo">W</div>
+          <div class="brand-text">
+            <h1>Wanz Panel Store</h1>
+            <p>Panel Pterodactyl Premium</p>
+          </div>
+        </a>
+        
+        <div class="header-actions">
+          <div class="user-badge">
+            <i class="fas fa-user"></i>
+            <span>Guest User</span>
+          </div>
+          <button class="btn-menu" id="menuButton">
+            <i class="fas fa-bars"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container">
+    <!-- Stats Section -->
+    <section class="stats-grid">
+      <div class="stat-card fade-in" style="animation-delay: 0.1s">
+        <div class="stat-icon">
+          <i class="fas fa-server"></i>
+        </div>
+        <div class="stat-label">Server Status</div>
+        <div class="stat-value" id="serverStatus">Loading...</div>
+        <div class="stat-change positive" id="serverStatusText">
+          <i class="fas fa-circle"></i> Checking...
+        </div>
+      </div>
+
+      <div class="stat-card fade-in" style="animation-delay: 0.2s">
+        <div class="stat-icon">
+          <i class="fas fa-globe"></i>
+        </div>
+        <div class="stat-label">Your IP Address</div>
+        <div class="stat-value" id="userIP">-</div>
+        <div class="stat-change">
+          <i class="fas fa-shield-alt"></i> Secure Connection
+        </div>
+      </div>
+
+      <div class="stat-card fade-in" style="animation-delay: 0.3s">
+        <div class="stat-icon">
+          <i class="fas fa-battery-three-quarters"></i>
+        </div>
+        <div class="stat-label">Device Battery</div>
+        <div class="stat-value" id="deviceBattery">-</div>
+        <div class="stat-change" id="batteryStatus">
+          <i class="fas fa-plug"></i> Checking...
+        </div>
+      </div>
+
+      <div class="stat-card fade-in" style="animation-delay: 0.4s">
+        <div class="stat-icon">
+          <i class="fas fa-shopping-cart"></i>
+        </div>
+        <div class="stat-label">Total Orders</div>
+        <div class="stat-value" id="totalOrders">0</div>
+        <div class="stat-change positive">
+          <i class="fas fa-chart-line"></i> +12% this month
+        </div>
+      </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="section">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Choose Your Panel Plan</h2>
+          <p class="section-subtitle">High-performance Pterodactyl panels for all your needs</p>
+        </div>
+        <div class="section-actions">
+          <button class="btn btn-secondary btn-sm" id="infoButton">
+            <i class="fas fa-info-circle"></i> What is Panel?
+          </button>
+        </div>
+      </div>
+
+      <div class="products-grid" id="productsGrid">
+        <!-- Products will be loaded here -->
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="section">
+      <div class="section-header">
+        <h2 class="section-title">Why Choose Us</h2>
+        <p class="section-subtitle">Premium features for the best experience</p>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon">
+            <i class="fas fa-bolt"></i>
+          </div>
+          <div class="stat-label">Instant Setup</div>
+          <div class="stat-value">1-3 Min</div>
+          <div class="stat-change positive">
+            <i class="fas fa-rocket"></i> Automatic deployment
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">
+            <i class="fas fa-shield-alt"></i>
+          </div>
+          <div class="stat-label">Secure & Safe</div>
+          <div class="stat-value">100% Safe</div>
+          <div class="stat-change positive">
+            <i class="fas fa-lock"></i> Encrypted connection
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">
+            <i class="fas fa-headset"></i>
+          </div>
+          <div class="stat-label">Support 24/7</div>
+          <div class="stat-value">Always Online</div>
+          <div class="stat-change positive">
+            <i class="fas fa-comments"></i> Live assistance
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">
+            <i class="fas fa-sync-alt"></i>
+          </div>
+          <div class="stat-label">Auto Replace</div>
+          <div class="stat-value">Guarantee</div>
+          <div class="stat-change positive">
+            <i class="fas fa-history"></i> 1x replacement
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+
+        
+
+        <div class="footer-social">
+          <a href="https://wa.me/6283898286223" class="social-icon" target="_blank">
+            <i class="fab fa-whatsapp"></i>
+          </a>
+          <a href="https://t.me/wanz_xcvi" class="social-icon" target="_blank">
+            <i class="fab fa-telegram"></i>
+          </a>
+          <a href="https://instagram.com/zyayayy" class="social-icon" target="_blank">
+            <i class="fab fa-instagram"></i>
+          </a>
+          <a href="mailto: xcvispport@gmail.com" class="social-icon">
+            <i class="fas fa-envelope"></i>
+          </a>
+        </div>
+
+        <div class="footer-copyright">
+          © 2026 Wanz Panel Store. All rights reserved.
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Sidebar (History) -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <h3><i class="fas fa-history"></i> Order History</h3>
+      <button class="sidebar-close" id="sidebarClose">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+    <div class="sidebar-content">
+      <div class="history-list" id="historyList">
+        <!-- History items will be loaded here -->
+      </div>
+    </div>
+    <div style="padding: 20px; border-top: 1px solid rgba(255, 255, 255, 0.05)">
+      <button class="btn btn-secondary" id="clearHistory">
+        <i class="fas fa-trash"></i> Clear All History
+      </button>
+    </div>
+  </aside>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast">
+    <div class="toast-icon success">
+      <i class="fas fa-check"></i>
+    </div>
+    <div class="toast-content">
+      <div class="toast-title" id="toastTitle">Success</div>
+      <div class="toast-message" id="toastMessage">Operation completed successfully</div>
+    </div>
+  </div>
+
+  <!-- Info Modal -->
+  <div class="sidebar-overlay" id="infoOverlay"></div>
+  <aside class="sidebar" id="infoModal">
+    <div class="sidebar-header">
+      <h3><i class="fas fa-info-circle"></i> About Panel Server</h3>
+      <button class="sidebar-close" id="infoClose">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+    <div class="sidebar-content">
+      <div style="display: flex; flex-direction: column; gap: 24px;">
+        <div>
+          <h4 style="color: white; margin-bottom: 12px; font-size: 16px;">What is Pterodactyl Panel?</h4>
+          <p style="color: var(--muted); font-size: 14px; line-height: 1.6;">
+            Pterodactyl Panel is a web-based dashboard for creating, managing, and monitoring servers. 
+            Perfect for game servers, WhatsApp/Telegram bots, and automation applications.
+          </p>
+        </div>
+
+        <div>
+          <h4 style="color: white; margin-bottom: 12px; font-size: 16px;">Key Features</h4>
+          <ul style="color: var(--muted); font-size: 14px; line-height: 1.6; padding-left: 20px;">
+            <li>Easy server resource management (CPU, RAM, Storage)</li>
+            <li>File Manager for uploading bot files/scripts</li>
+            <li>One-click bot control (Start, Stop, Restart)</li>
+            <li>Real-time activity monitoring</li>
+            <li>24/7 server uptime</li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 style="color: white; margin-bottom: 12px; font-size: 16px;">How to Order</h4>
+          <ol style="color: var(--muted); font-size: 14px; line-height: 1.6; padding-left: 20px;">
+            <li>Select your desired package</li>
+            <li>Choose username (3-15 characters)</li>
+            <li>Click "Order Now"</li>
+            <li>Scan QRIS with your e-wallet app</li>
+            <li>Panel created automatically after payment</li>
+            <li>Receive login credentials instantly</li>
+          </ol>
+        </div>
+
+        <div>
+          <h4 style="color: white; margin-bottom: 12px; font-size: 16px;">⚠️ Important Notice</h4>
+          <p style="color: var(--warning); font-size: 14px; line-height: 1.6; background: rgba(245, 158, 11, 0.1); padding: 12px; border-radius: 8px;">
+            <i class="fas fa-exclamation-triangle"></i> Always check server status before ordering! 
+            If server is offline, panel creation may be delayed. We are not responsible for transactions made while server is offline.
+          </p>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <script>
+    // Configuration
+    const PACKAGES = {
+      "1gb": { 
+        ram: 1024, disk: 10240, cpu: 100, 
+        name: "Starter Plan", price: 1000, 
+        desc: "Perfect for learning & testing",
+        icon: "fas fa-seedling",
+        features: ["1GB RAM", "10GB Storage", "100% CPU", "Basic Support"]
+      },
+      "2gb": { 
+        ram: 2048, disk: 20480, cpu: 200, 
+        name: "Basic Plan", price: 2000, 
+        desc: "Ideal for simple bots & websites",
+        icon: "fas fa-rocket",
+        features: ["2GB RAM", "20GB Storage", "200% CPU", "Priority Support"]
+      },
+      "3gb": { 
+        ram: 3072, disk: 30720, cpu: 300, 
+        name: "Standard Plan", price: 3000, 
+        desc: "Great for medium applications",
+        icon: "fas fa-gem",
+        features: ["3GB RAM", "30GB Storage", "300% CPU", "24/7 Support"]
+      },
+      "4gb": { 
+        ram: 4096, disk: 40960, cpu: 400, 
+        name: "Pro Plan", price: 4000, 
+        desc: "For demanding applications",
+        icon: "fas fa-crown",
+        features: ["4GB RAM", "40GB Storage", "400% CPU", "Priority Queue"]
+      },
+      "5gb": { 
+        ram: 5120, disk: 51200, cpu: 500, 
+        name: "Business Plan", price: 5000, 
+        desc: "Enterprise-grade performance",
+        icon: "fas fa-briefcase",
+        features: ["5GB RAM", "50GB Storage", "500% CPU", "Dedicated Support"]
+      },
+      "unlimited": { 
+        ram: 0, disk: 0, cpu: 0, 
+        name: "Unlimited Plan", price: 10000, 
+        desc: "Maximum resources available",
+        icon: "fas fa-infinity",
+        features: ["Unlimited RAM", "Unlimited Storage", "Unlimited CPU", "VIP Support"]
+      }
+    };
+
+    // DOM Elements
+    const menuButton = document.getElementById('menuButton');
+    const sidebar = document.getElementById('sidebar');
+    const sidebarOverlay = document.getElementById('sidebarOverlay');
+    const sidebarClose = document.getElementById('sidebarClose');
+    const infoButton = document.getElementById('infoButton');
+    const infoModal = document.getElementById('infoModal');
+    const infoOverlay = document.getElementById('infoOverlay');
+    const infoClose = document.getElementById('infoClose');
+    const productsGrid = document.getElementById('productsGrid');
+    const historyList = document.getElementById('historyList');
+    const clearHistory = document.getElementById('clearHistory');
+    const toast = document.getElementById('toast');
+    const toastTitle = document.getElementById('toastTitle');
+    const toastMessage = document.getElementById('toastMessage');
+
+    // State
+    let currentOrder = null;
+    const STORAGE_KEY = 'wanz_panel_history';
+    const CART_KEY = 'wanz_panel_cart';
+
+    // Utility Functions
+    function showToast(title, message, type = 'success', duration = 3000) {
+      const icon = toast.querySelector('.toast-icon');
+      const iconClass = toast.querySelector('.toast-icon i');
+      
+      icon.className = 'toast-icon ' + type;
+      if (type === 'success') iconClass.className = 'fas fa-check';
+      if (type === 'error') iconClass.className = 'fas fa-times';
+      if (type === 'info') iconClass.className = 'fas fa-info';
+      
+      toastTitle.textContent = title;
+      toastMessage.textContent = message;
+      
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), duration);
+    }
+
+    function formatPrice(price) {
+      return new Intl.NumberFormat('id-ID', {
+        style: 'currency',
+        currency: 'IDR',
+        minimumFractionDigits: 0
+      }).format(price);
+    }
+
+    function formatDate(date) {
+      return new Date(date).toLocaleString('id-ID', {
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit'
+      });
+    }
+
+    // Load History
+    function loadHistory() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveHistory(history) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(history));
+    }
+
+    function renderHistory() {
+      const history = loadHistory();
+      
+      if (history.length === 0) {
+        historyList.innerHTML = `
+          <div class="empty-history">
+            <i class="fas fa-history"></i>
+            <h4>No Order History</h4>
+            <p>Your completed orders will appear here</p>
+          </div>
+        `;
+        return;
+      }
+
+      historyList.innerHTML = history.map((item, index) => `
+        <div class="history-item" data-index="${index}" onclick="viewHistoryDetail(${index})">
+          <div class="history-header">
+            <div class="history-title">${item.package || 'Unknown Package'}</div>
+            <div class="history-status ${item.status || 'pending'}">${item.status || 'pending'}</div>
+          </div>
+          <div class="history-details">
+            <span>${item.username || 'Unknown User'}</span>
+            <span>${formatDate(item.timestamp)}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function viewHistoryDetail(index) {
+      const history = loadHistory();
+      const item = history[index];
+      
+      if (!item) return;
+      
+      showToast('Order Details', `Package: ${item.package} - Status: ${item.status}`, 'info');
+    }
+
+    // System Status
+    async function checkServerStatus() {
+      const statusElement = document.getElementById('serverStatus');
+      const statusText = document.getElementById('serverStatusText');
+      
+      try {
+        const response = await fetch('/api/database?action=status');
+        const data = await response.json();
+        
+        if (data.status === 'online') {
+          statusElement.textContent = 'Online';
+          statusElement.style.color = 'var(--success)';
+          statusText.innerHTML = '<i class="fas fa-circle"></i> All Systems Operational';
+          statusText.className = 'stat-change positive';
+          statusText.querySelector('i').style.color = 'var(--success)';
+        } else {
+          statusElement.textContent = 'Offline';
+          statusElement.style.color = 'var(--danger)';
+          statusText.innerHTML = '<i class="fas fa-circle"></i> Server Maintenance';
+          statusText.className = 'stat-change negative';
+          statusText.querySelector('i').style.color = 'var(--danger)';
+        }
+      } catch (error) {
+        statusElement.textContent = 'Offline';
+        statusElement.style.color = 'var(--danger)';
+        statusText.innerHTML = '<i class="fas fa-circle"></i> Connection Error';
+        statusText.className = 'stat-change negative';
+      }
+    }
+
+    async function getUserIP() {
+      try {
+        const response = await fetch('https://api.ipify.org?format=json');
+        const data = await response.json();
+        document.getElementById('userIP').textContent = data.ip;
+      } catch (error) {
+        document.getElementById('userIP').textContent = 'Not Available';
+      }
+    }
+
+    function getBatteryStatus() {
+      if ('getBattery' in navigator) {
+        navigator.getBattery().then(battery => {
+          const updateBattery = () => {
+            const percentage = Math.round(battery.level * 100);
+            document.getElementById('deviceBattery').textContent = `${percentage}%`;
+            
+            const statusElement = document.getElementById('batteryStatus');
+            if (battery.charging) {
+              statusElement.innerHTML = '<i class="fas fa-bolt"></i> Charging';
+              statusElement.className = 'stat-change positive';
+            } else {
+              statusElement.innerHTML = '<i class="fas fa-battery-half"></i> On Battery';
+              statusElement.className = 'stat-change';
+            }
+          };
+          
+          updateBattery();
+          battery.addEventListener('chargingchange', updateBattery);
+          battery.addEventListener('levelchange', updateBattery);
+        });
+      } else {
+        document.getElementById('deviceBattery').textContent = 'N/A';
+        document.getElementById('batteryStatus').innerHTML = '<i class="fas fa-info-circle"></i> Not Supported';
+      }
+    }
+
+    async function updateTotalOrders() {
+      try {
+        const response = await fetch('/api/database?action=total-orders');
+        const data = await response.json();
+        document.getElementById('totalOrders').textContent = data.total || '0';
+      } catch (error) {
+        document.getElementById('totalOrders').textContent = '0';
+      }
+    }
+
+    // Products Rendering
+    function renderProducts() {
+      productsGrid.innerHTML = Object.entries(PACKAGES).map(([key, pkg]) => `
+        <div class="product-card fade-in">
+          ${key === '2gb' ? '<div class="product-badge popular">Most Popular</div>' : ''}
+          ${key === 'unlimited' ? '<div class="product-badge new">Best Value</div>' : ''}
+          
+          <div class="product-header">
+            <div class="product-icon">
+              <i class="${pkg.icon}"></i>
+            </div>
+            <h3 class="product-title">${pkg.name}</h3>
+            <p class="product-description">${pkg.desc}</p>
+          </div>
+          
+          <div class="product-body">
+            <ul class="product-features">
+              ${pkg.features.map(feature => `
+                <li><i class="fas fa-check"></i> ${feature}</li>
+              `).join('')}
+            </ul>
+            
+            <div class="product-price">
+              <span class="price-amount">${formatPrice(pkg.price)}</span>
+              <span class="price-period">/one-time</span>
+            </div>
+            
+            <button class="btn btn-primary" onclick="orderPackage('${key}')">
+              <i class="fas fa-shopping-cart"></i> Order Now
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Order Flow
+    function orderPackage(packageKey) {
+      const pkg = PACKAGES[packageKey];
+      if (!pkg) return;
+      
+      currentOrder = { package: packageKey, price: pkg.price };
+      
+      // Show username input modal
+      const username = prompt(`Enter username for ${pkg.name} (3-15 characters):`, 'user' + Date.now().toString().slice(-4));
+      
+      if (!username) {
+        showToast('Cancelled', 'Order was cancelled', 'info');
+        return;
+      }
+      
+      if (username.length < 3 || username.length > 15) {
+        showToast('Error', 'Username must be 3-15 characters', 'error');
+        return;
+      }
+      
+      currentOrder.username = username;
+      
+      // Redirect to payment page
+      window.location.href = `payment.html?pkg=${packageKey}&username=${encodeURIComponent(username)}`;
+    }
+
+    // Event Listeners
+    menuButton.addEventListener('click', () => {
+      sidebar.classList.add('active');
+      sidebarOverlay.classList.add('active');
+      renderHistory();
+    });
+
+    sidebarClose.addEventListener('click', () => {
+      sidebar.classList.remove('active');
+      sidebarOverlay.classList.remove('active');
+    });
+
+    sidebarOverlay.addEventListener('click', () => {
+      sidebar.classList.remove('active');
+      sidebarOverlay.classList.remove('active');
+      infoModal.classList.remove('active');
+      infoOverlay.classList.remove('active');
+    });
+
+    infoButton.addEventListener('click', () => {
+      infoModal.classList.add('active');
+      infoOverlay.classList.add('active');
+    });
+
+    infoClose.addEventListener('click', () => {
+      infoModal.classList.remove('active');
+      infoOverlay.classList.remove('active');
+    });
+
+    clearHistory.addEventListener('click', () => {
+      if (confirm('Are you sure you want to clear all history?')) {
+        localStorage.removeItem(STORAGE_KEY);
+        renderHistory();
+        showToast('History Cleared', 'All order history has been removed', 'success');
+      }
+    });
+
+    // Initialize
+    document.addEventListener('DOMContentLoaded', () => {
+      // Initialize components
+      renderProducts();
+      renderHistory();
+      
+      // Load system info
+      checkServerStatus();
+      getUserIP();
+      getBatteryStatus();
+      updateTotalOrders();
+      
+      // Auto-refresh status every 30 seconds
+      setInterval(checkServerStatus, 30000);
+      setInterval(updateTotalOrders, 60000);
+      
+      // Visitor notification
+      fetch('/api/database?action=visitor-notification').catch(() => {});
+      
+      // Add fade-in animations
+      setTimeout(() => {
+        document.querySelectorAll('.fade-in').forEach((el, i) => {
+          el.style.animationDelay = `${i * 0.1}s`;
+        });
+      }, 100);
+    });
+
+    // Mobile optimizations
+    document.addEventListener('touchstart', () => {}, { passive: true });
+    
+    // Prevent zoom on input focus (mobile)
+    document.addEventListener('focusin', (e) => {
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') {
+        window.setTimeout(() => {
+          e.target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }, 100);
+      }
+    });
+  </script>
+</body>
+</html>
